@@ -20,13 +20,17 @@
 - **Hipótesis:** GitHub lo anuló automáticamente al detectarlo publicado.
 - **Acción:** el alumno creó otro token y no lo guardó en el repositorio.
 - **Verificación:** la API devolvió 200 con el token nuevo, y `main` y la etiqueta `H02` se subieron correctamente.
-- **Estado:** resuelta.
+- **Recaída:** a las 13:55 el segundo token también se guardó en un repositorio público y dejó de funcionar después de la primera subida.
+- **Medida:** guardar los tokens solo en un gestor de contraseñas.
+- **Estado:** abierta hasta la próxima subida.
 
 ## Decisiones
 
 - 2026-12-15: el repositorio se mantiene público. El manual lo pedía privado; el profesor autorizó el cambio, según indica el alumno.
 
 - 2026-12-15: en H03, H04 y H05 se usan los ejemplos de la guía como reto. El profesor lo confirmó, según indica el alumno.
+
+- 2026-12-15: se usa Ubuntu 26.04 en lugar de la 24.04. El profesor lo aceptó, según indica el alumno.
 
 ## Ayuda externa utilizada
 

@@ -46,4 +46,4 @@ git --version
 
 ## Estado y limitaciones
 
-El estado de cada hito está en la [wiki](docs/index.md). Está pendiente la prueba de red en modo puente, que necesita autorización.
+El estado de cada hito está en la [wiki](docs/index.md). Queda por revisar la planificación de H01.

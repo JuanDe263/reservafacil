@@ -1,0 +1,57 @@
+NOTA: las IP de la red fisica se han ocultado como 10.1.x.x.
+
+MODO DE RED: puente
+2026-12-15T14:27:18+01:00
+
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.1.x.x/20 fe80::a00:27ff:feeb:ea4e/64 
+[codigo de salida: 0]
+
+$ ip route
+default via 10.1.x.x dev enp0s3 proto dhcp src 10.1.x.x metric 100 
+10.1.x.x/20 dev enp0s3 proto kernel scope link src 10.1.x.x metric 100 
+[codigo de salida: 0]
+
+$ timeout 10 getent ahostsv4 archive.ubuntu.com
+185.125.190.82  STREAM archive.ubuntu.com
+185.125.190.82  DGRAM  
+185.125.190.82  RAW    
+91.189.91.81    STREAM 
+91.189.91.81    DGRAM  
+91.189.91.81    RAW    
+91.189.90.12    STREAM 
+91.189.90.12    DGRAM  
+91.189.90.12    RAW    
+185.125.190.83  STREAM 
+185.125.190.83  DGRAM  
+185.125.190.83  RAW    
+91.189.90.11    STREAM 
+91.189.90.11    DGRAM  
+91.189.90.11    RAW    
+91.189.92.22    STREAM 
+91.189.92.22    DGRAM  
+91.189.92.22    RAW    
+91.189.90.13    STREAM 
+91.189.90.13    DGRAM  
+91.189.90.13    RAW    
+91.189.92.24    STREAM 
+91.189.92.24    DGRAM  
+91.189.92.24    RAW    
+91.189.92.23    STREAM 
+91.189.92.23    DGRAM  
+91.189.92.23    RAW    
+91.189.91.82    STREAM 
+91.189.91.82    DGRAM  
+91.189.91.82    RAW    
+91.189.91.83    STREAM 
+91.189.91.83    DGRAM  
+91.189.91.83    RAW    
+185.125.190.81  STREAM 
+185.125.190.81  DGRAM  
+185.125.190.81  RAW    
+[codigo de salida: 0]
+
+$ curl -sI --max-time 10 https://ubuntu.com | head -n 1
+HTTP/2 200 
+[codigo de salida: 0]

@@ -12,9 +12,11 @@ Pruebas: [salida](../infraestructura/integracion-red.txt) y [captura](../evidenc
 |---|---|---|
 | NAT | Salir a internet a través del host | IP 10.0.2.15, DNS correcto y HTTP 200 ([salida](../infraestructura/red-nat.txt)) |
 | Red interna | Hablar solo con otras VM de la misma red interna | Sin IPv4, sin ruta y sin internet ([salida](../infraestructura/red-interna.txt)) |
-| Puente | Ser un equipo más de la red física | **No probado**: la guía exige autorización, y el host estaba en una Wi-Fi marcada como pública |
+| Puente | Ser un equipo más de la red física | IP y puerta de enlace de la red física, DNS correcto y HTTP 200 ([salida](../infraestructura/red-puente.txt)) |
 
-En la red interna falta la IPv4 porque no hay ningún servidor DHCP. La VM ha quedado en **NAT**, que basta para descargar software y usar GitHub.
+En la red interna falta la IPv4 porque no hay ningún servidor DHCP. En modo puente la VM recibió una IP de la misma red que el host, así que otros equipos podrían verla. Se probó solo unos segundos, por indicación del alumno, y las IP se ocultaron en la salida.
+
+La VM ha quedado en **NAT**, que basta para descargar software y usar GitHub sin exponerla a la red.
 
 ## Instantánea y restauración
 

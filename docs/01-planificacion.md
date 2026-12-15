@@ -41,7 +41,7 @@ Datos del equipo físico (host), obtenidos con PowerShell. Salida completa: [inv
 ## Justificación
 
 - **Ubuntu LTS:** aporta estabilidad y soporte prolongado. LTS no significa que todos los paquetes tengan la misma cobertura.
-- **Versión 26.04.1:** el enunciado propone la 24.04 LTS y admite otra si el profesor la autoriza. Se usa la 26.04.1, también LTS, cuya ISO ya estaba descargada.
+- **Versión 26.04.1:** el enunciado propone la 24.04 LTS y admite otra si el profesor la autoriza. El profesor aceptó la 26.04, según indica el alumno. Se usa la 26.04.1, también LTS, cuya ISO ya estaba descargada.
 - **amd64:** es la arquitectura del procesador del host.
 - **4 vCPU:** bastan para compilar y ejecutar contenedores, y dejan libres la mayoría de los 16 procesadores lógicos.
 - **6 GiB de RAM:** es el 38 % de la memoria física. Deja cerca de 10 GiB para Windows.
