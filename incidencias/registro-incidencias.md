@@ -18,8 +18,9 @@
 - **Síntoma:** `git push` responde «Invalid username or token».
 - **Comprobaciones:** el token tenía el formato correcto, pero la API de GitHub devolvía 401. Se había guardado por error en un repositorio público.
 - **Hipótesis:** GitHub lo anuló automáticamente al detectarlo publicado.
-- **Acción prevista:** borrar ese token, crear otro limitado a este repositorio y no guardarlo en ningún archivo versionado.
-- **Estado:** abierta.
+- **Acción:** el alumno creó otro token y no lo guardó en el repositorio.
+- **Verificación:** la API devolvió 200 con el token nuevo, y `main` y la etiqueta `H02` se subieron correctamente.
+- **Estado:** resuelta.
 
 ## Decisiones
 

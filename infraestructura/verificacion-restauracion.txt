@@ -1,0 +1,70 @@
+VERIFICACION DE LA RESTAURACION
+
+   Name: A1-base-antes-docker (UUID: 6befa43e-e3af-4b2e-89fb-65ff2dd12a94) *
+   Description: A1: Ubuntu 26.04.1, JDK 21, Git y Guest Additions. Commit 7d3c5c2, ya en GitHub. Antes de Docker.
+
+==========
+ESTADO: base
+2026-12-15T13:56:25+01:00
+$ ls -l ~/prueba-restauracion-A1.txt
+ls: no se puede acceder a '/home/alumno/prueba-restauracion-A1.txt': No existe el archivo o directorio
+$ git log --oneline --decorate
+7d3c5c2 (HEAD -> main, tag: H02, origin/main) H02: registra incidencia del token y visibilidad del repositorio
+037b3eb H02: documenta instalacion e inventario
+$ git status -sb
+## main...origin/main
+$ git fsck
+[codigo de salida: 0]
+$ git ls-remote origin
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	HEAD
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	refs/heads/main
+6b36835eb81be35e1821b0d51c23da638a93107e	refs/tags/H02
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	refs/tags/H02^{}
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
+
+==========
+ESTADO: marca
+2026-12-15T14:01:58+01:00
+$ ls -l ~/prueba-restauracion-A1.txt
+-rw-rw-r-- 1 alumno alumno 41 Dec 15 14:01 /home/alumno/prueba-restauracion-A1.txt
+$ git log --oneline --decorate
+7d3c5c2 (HEAD -> main, tag: H02, origin/main) H02: registra incidencia del token y visibilidad del repositorio
+037b3eb H02: documenta instalacion e inventario
+$ git status -sb
+## main...origin/main
+$ git fsck
+[codigo de salida: 0]
+$ git ls-remote origin
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	HEAD
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	refs/heads/main
+6b36835eb81be35e1821b0d51c23da638a93107e	refs/tags/H02
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	refs/tags/H02^{}
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
+
+==========
+ESTADO: restaurado
+2026-12-15T14:05:53+01:00
+$ ls -l ~/prueba-restauracion-A1.txt
+ls: no se puede acceder a '/home/alumno/prueba-restauracion-A1.txt': No existe el archivo o directorio
+$ git log --oneline --decorate
+7d3c5c2 (HEAD -> main, tag: H02, origin/main) H02: registra incidencia del token y visibilidad del repositorio
+037b3eb H02: documenta instalacion e inventario
+$ git status -sb
+## main...origin/main
+$ git fsck
+[codigo de salida: 0]
+$ git ls-remote origin
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	HEAD
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	refs/heads/main
+6b36835eb81be35e1821b0d51c23da638a93107e	refs/tags/H02
+7d3c5c2e916973e1c7bfc0804abac99ddc88f437	refs/tags/H02^{}
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)

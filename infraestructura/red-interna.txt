@@ -1,0 +1,16 @@
+MODO DE RED: interna
+2026-12-15T14:11:24+01:00
+
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             fd17:625c:f037:2:a00:27ff:feeb:ea4e/64 fe80::a00:27ff:feeb:ea4e/64 
+[codigo de salida: 0]
+
+$ ip route
+[codigo de salida: 0]
+
+$ timeout 10 getent ahostsv4 archive.ubuntu.com
+[codigo de salida: 2]
+
+$ curl -sI --max-time 10 https://ubuntu.com | head -n 1
+[codigo de salida: 0]

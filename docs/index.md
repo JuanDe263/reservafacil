@@ -7,6 +7,6 @@
 | H03 | [Terminal y archivos](03-terminal.md) | Falta el reto asignado |
 | H04 | [Diagnóstico](04-diagnostico.md) | Falta el registro asignado |
 | H05 | [Software](05-software.md) | Falta el paquete asignado |
-| H06 | Recuperación | Sin terminar |
+| H06 | [Recuperación](06-recuperacion.md) | Restauración verificada; falta el modo puente |
 
 [Registro de incidencias](../incidencias/registro-incidencias.md)
