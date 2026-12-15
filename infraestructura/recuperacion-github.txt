@@ -1,0 +1,26 @@
+RECUPERACION DEL REPOSITORIO DESDE GITHUB
+2026-12-15T14:19:59+01:00
+
+$ git clone -q https://github.com/JuanDe263/reservafacil.git /home/alumno/recuperacion-ud3
+
+$ git -C /home/alumno/recuperacion-ud3 status -sb
+## main...origin/main
+
+$ git -C /home/alumno/recuperacion-ud3 log --oneline -5
+7d3c5c2 H02: registra incidencia del token y visibilidad del repositorio
+037b3eb H02: documenta instalacion e inventario
+
+$ git -C /home/alumno/recuperacion-ud3 tag
+H02
+
+$ head -n 3 /home/alumno/recuperacion-ud3/README.md
+# ReservaFácil
+
+Empresa ficticia: NubeLocal S.L. Aplicación web de gestión de reservas para pequeños negocios.
+
+$ head -n 3 /home/alumno/recuperacion-ud3/docs/index.md
+# Wiki técnica de ReservaFácil
+
+| Hito | Página | Estado |
+
+$ git -C /home/alumno/recuperacion-ud3 fsck

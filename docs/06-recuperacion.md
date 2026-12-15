@@ -12,7 +12,7 @@ Pruebas: [salida](../infraestructura/integracion-red.txt) y [captura](../evidenc
 |---|---|---|
 | NAT | Salir a internet a través del host | IP 10.0.2.15, DNS correcto y HTTP 200 ([salida](../infraestructura/red-nat.txt)) |
 | Red interna | Hablar solo con otras VM de la misma red interna | Sin IPv4, sin ruta y sin internet ([salida](../infraestructura/red-interna.txt)) |
-| Puente | Ser un equipo más de la red física | **PENDIENTE**: no probado, porque el host estaba en una Wi-Fi marcada como pública |
+| Puente | Ser un equipo más de la red física | **No probado**: la guía exige autorización, y el host estaba en una Wi-Fi marcada como pública |
 
 En la red interna falta la IPv4 porque no hay ningún servidor DHCP. La VM ha quedado en **NAT**, que basta para descargar software y usar GitHub.
 
@@ -32,6 +32,12 @@ En la red interna falta la IPv4 porque no hay ningún servidor DHCP. La VM ha qu
 | `git fsck` | Sin errores | Sin errores |
 
 **Resultado:** la recuperación funciona. Pruebas: [salidas completas](../infraestructura/verificacion-restauracion.txt), [antes](../evidencias/H06/H06-02-archivo-creado.png) y [después](../evidencias/H06/H06-03-restaurado.png).
+
+## Recuperación desde GitHub
+
+El repositorio se clonó en una carpeta nueva, `~/recuperacion-ud3`, sin tocar el original. Se recuperaron los dos commits y la etiqueta `H02` que había entonces en GitHub, y `git fsck` no encontró errores: [salida](../infraestructura/recuperacion-github.txt).
+
+Clonar recupera solo lo que se ha subido: no recupera la VM ni los programas instalados.
 
 ## Instantánea, clonado y exportación
 
