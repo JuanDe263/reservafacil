@@ -1,0 +1,16 @@
+.
+./backend
+./contenedores
+./docs
+./evidencias
+./evidencias/H01
+./evidencias/H02
+./evidencias/H03
+./evidencias/H04
+./evidencias/H05
+./evidencias/H06
+./frontend
+./incidencias
+./infraestructura
+./infraestructura/resultados_registros
+./kubernetes

@@ -1,0 +1,52 @@
+2026-12-15T12:54:38+01:00
+
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
+
+$ javac -version
+javac 21.0.13.1
+
+$ git --version
+git version 2.53.0
+
+$ curl --version
+curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10
+Release-Date: 2026-01-07, security patched: 8.18.0-1ubuntu2.8
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns ldap ldaps mqtt pop3 pop3s rtmp rtsp scp sftp smb smbs smtp smtps telnet tftp ws wss
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets zstd
+
+$ nano --version
+ GNU nano, version 8.7.1
+ (C) 2026 the Free Software Foundation and various contributors
+ Compiled options: --disable-libmagic --enable-utf8
+
+$ systemctl status systemd-journald --no-pager
+● systemd-journald.service - Journal Service
+     Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
+    Drop-In: /usr/lib/systemd/system/systemd-journald.service.d
+             └─nice.conf
+     Active: active (running) since Tue 2026-12-15 12:50:06 CET; 4min 32s ago
+ Invocation: 1eef68ab080a48688b83011e09320201
+TriggeredBy: ○ systemd-journald-audit.socket
+             ● systemd-journald-dev-log.socket
+             ● systemd-journald.socket
+       Docs: man:systemd-journald.service(8)
+             man:journald.conf(5)
+   Main PID: 394 (systemd-journal)
+     Status: "Processing requests..."
+      Tasks: 1 (limit: 4042)
+   FD Store: 98 (limit: 4224)
+     Memory: 19.5M (peak: 20.2M)
+        CPU: 885ms
+     CGroup: /system.slice/systemd-journald.service
+             └─394 /usr/lib/systemd/systemd-journald
+
+Dec 15 12:50:06 lab-ubuntu systemd-journald[394]: Collecting audit messages is disabled.
+Dec 15 12:50:06 lab-ubuntu systemd-journald[394]: Journal started
+Dec 15 12:50:06 lab-ubuntu systemd-journald[394]: Runtime Journal (/run/log/journal/eaafc0cee0a34fe0ac3e2ee794fd74ea) is 8M, max 107.7M, 99.7M free.
+Dec 15 12:50:05 lab-ubuntu systemd[1]: systemd-journald.service: Deactivated successfully.
+Dec 15 12:50:06 lab-ubuntu systemd-journald[394]: Time spent on flushing to /var/log/journal/eaafc0cee0a34fe0ac3e2ee794fd74ea is 73.394ms for 752 entries.
+Dec 15 12:50:06 lab-ubuntu systemd-journald[394]: System Journal (/var/log/journal/eaafc0cee0a34fe0ac3e2ee794fd74ea) is 8M, max 4G, 3.9G free.
+Dec 15 12:50:07 lab-ubuntu systemd-journald[394]: Received client request to flush runtime journal.

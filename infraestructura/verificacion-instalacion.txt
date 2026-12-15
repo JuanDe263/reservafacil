@@ -1,0 +1,131 @@
+VERIFICACION DE LA INSTALACION (invitado)
+2026-12-15T12:54:37+01:00
+
+$ whoami
+alumno
+
+$ hostnamectl --static
+lab-ubuntu
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+
+$ uname -r
+7.0.0-48-generic
+
+$ uname -m
+x86_64
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              12th Gen Intel(R) Core(TM) i7-12650H
+CPU family:                              6
+Model:                                   154
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                3
+BogoMIPS:                                5376.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ibrs_enhanced fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflushopt sha_ni arat md_clear flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               192 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                5 MiB (4 instances)
+L3 cache:                                96 MiB (4 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Vulnerable: No microcode
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           5.3Gi       1.3Gi       1.8Gi        25Mi       2.4Gi       3.9Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+$ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+NAME     SIZE TYPE FSTYPE   MOUNTPOINTS
+loop0      4K loop squashfs /snap/bare/5
+loop1   66.8M loop squashfs /snap/core24/1643
+loop2  260.3M loop squashfs /snap/firefox/8763
+loop3   16.5M loop squashfs /snap/firmware-updater/226
+loop4  614.5M loop squashfs /snap/gnome-46-2404/164
+loop5     20M loop squashfs /snap/desktop-security-center/151
+loop6   91.7M loop squashfs /snap/gtk-common-themes/1535
+loop7    1.5M loop squashfs /snap/hwctl/123
+loop8   18.8M loop squashfs /snap/prompting-client/222
+loop9    402M loop squashfs /snap/mesa-2404/1839
+loop10  11.8M loop squashfs /snap/snap-store/1390
+loop11   828K loop squashfs /snap/snapd-desktop-integration/391
+loop12  50.1M loop squashfs /snap/snapd/27710
+sda       60G disk          
+├─sda1     1G part vfat     /boot/efi
+└─sda2  58.9G part ext4     /
+sr0        6G rom  iso9660  /run/media/alumno/Ubuntu 26.04.1 LTS amd64
+
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        58G   12G   44G  21% /
+
+$ timedatectl show -p Timezone
+Timezone=Europe/Madrid
+
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fd17:625c:f037:2:a00:27ff:feeb:ea4e/64 fe80::a00:27ff:feeb:ea4e/64 
+
+$ ip route
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+
+$ getent hosts archive.ubuntu.com
+2620:2d:4000:1::101 archive.ubuntu.com
+2a06:bc80:10:1000::1fd archive.ubuntu.com
+2a06:bc80:0:1000::17 archive.ubuntu.com
+2a06:bc80:10:1000::184 archive.ubuntu.com
+2a06:bc80:0:1000::16 archive.ubuntu.com
+2620:2d:4000:1::103 archive.ubuntu.com
+2620:2d:4002:1::102 archive.ubuntu.com
+2620:2d:4002:1::101 archive.ubuntu.com
+2a06:bc80:0:1000::18 archive.ubuntu.com
+2620:2d:4000:1::102 archive.ubuntu.com
+2a06:bc80:10:1000::1d6 archive.ubuntu.com
+2620:2d:4002:1::103 archive.ubuntu.com
+
+$ curl -sI https://ubuntu.com | head -n 1
+HTTP/2 200 

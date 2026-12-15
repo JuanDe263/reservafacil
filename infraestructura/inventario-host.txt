@@ -1,0 +1,26 @@
+INVENTARIO DEL HOST (equipo fisico Windows)
+Fecha: 2026-12-15T12:18:08+01:00
+
+> Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors
+Name                      : 12th Gen Intel(R) Core(TM) i7-12650H
+NumberOfCores             : 10
+NumberOfLogicalProcessors : 16
+
+> (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB
+15.7081336975098
+
+> Get-CimInstance Win32_OperatingSystem | Select-Object Caption,OSArchitecture
+Caption        : Microsoft Windows 11 Pro
+OSArchitecture : 64 bits
+
+> [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+X64
+
+> Get-PSDrive -PSProvider FileSystem (bytes)
+Name         Used         Free
+----         ----         ----
+C    523181490176 499397160960
+D          987136    361820160
+
+> VBoxManage --version
+7.2.16r174877

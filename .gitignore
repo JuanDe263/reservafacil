@@ -1,0 +1,16 @@
+*.iso
+*.vdi
+*.vmdk
+*.ova
+*.vbox
+*.bundle
+*.zip
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.class
+target/
+build/
+private/

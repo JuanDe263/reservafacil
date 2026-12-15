@@ -1,0 +1,50 @@
+INTEGRACION Y RED (tras reiniciar)
+2026-12-15T13:16:16+01:00
+
+$ VBoxControl --version
+7.2.16r174877
+
+$ lsmod | grep -i vbox
+vboxsf                 94208  1
+vboxguest             532480  5 vboxsf
+
+$ systemctl is-active vboxadd-service
+active
+
+$ findmnt -t vboxsf
+TARGET                  SOURCE        FSTYPE OPTIONS
+/media/sf_A1-evidencias A1-evidencias vboxsf rw,nodev,relatime,iocharset=utf8,uid=0,gid=973,dmode=0770,fmode=0770,tag=VBoxAutomounter
+
+$ id -nG
+alumno adm cdrom sudo dip plugdev users lpadmin lxd vboxsf
+
+$ ls -l /media/sf_A1-evidencias
+total 20
+-rwxrwx--- 1 root vboxsf   14 Dec 15 13:07 desde-ubuntu.txt
+-rwxrwx--- 1 root vboxsf   15 Dec 15 13:05 desde-windows.txt
+-rwxrwx--- 1 root vboxsf 3185 Dec 15 13:05 fase1.sh
+-rwxrwx--- 1 root vboxsf 1032 Dec 15 13:08 fase2.sh
+-rwxrwx--- 1 root vboxsf  964 Dec 15 13:15 fase3.sh
+drwxrwx--- 1 root vboxsf 4096 Dec 15 13:08 proyecto
+drwxrwx--- 1 root vboxsf 4096 Dec 15 13:09 salida
+
+$ cat /media/sf_A1-evidencias/desde-windows.txt
+Prueba Windows
+
+$ echo 'Prueba Ubuntu tras reiniciar' > /media/sf_A1-evidencias/desde-ubuntu.txt
+
+$ cat /media/sf_A1-evidencias/desde-ubuntu.txt
+Prueba Ubuntu tras reiniciar
+
+-- Red en modo NAT
+
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fd17:625c:f037:2:a00:27ff:feeb:ea4e/64 fe80::a00:27ff:feeb:ea4e/64 
+
+$ ip route
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+
+$ getent ahostsv4 archive.ubuntu.com | head -n 1
+91.189.91.83    STREAM archive.ubuntu.com

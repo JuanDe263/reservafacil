@@ -1,0 +1,79 @@
+ENTRENAMIENTO DE TERMINAL (ejemplo del manual, NO es el reto asignado)
+2026-12-15T12:54:37+01:00
+
+$ cd /home/alumno/reservafacil
+
+$ pwd
+/home/alumno/reservafacil
+
+$ cd docs
+
+$ pwd
+/home/alumno/reservafacil/docs
+
+$ cd ..
+
+$ cd /home/alumno/reservafacil/docs
+
+$ pwd
+/home/alumno/reservafacil/docs
+
+$ cd /home/alumno/laboratorio-a1
+
+$ touch entrada/prueba.txt
+
+$ printf 'Prueba de entrenamiento\n' > entrada/prueba.txt
+
+$ cp entrada/prueba.txt copia/
+
+$ mv copia/prueba.txt copia/prueba-v2.txt
+
+$ ls copia/*.txt
+copia/prueba-v2.txt
+
+$ file copia/prueba-v2.txt
+copia/prueba-v2.txt: ASCII text
+
+$ which ls
+/usr/bin/ls
+
+$ type cd
+cd is a shell builtin
+
+$ man cp | head -n 8
+CP(1)                            User Commands                            CP(1)
+
+NAME
+       cp - copy files and directories
+
+SYNOPSIS
+       cp [OPTION]... [-T] SOURCE DEST
+       cp [OPTION]... SOURCE... DIRECTORY
+
+$ ls --help | head -n 5
+Listar contenido de directorios.
+Ignorar archivos y directorios que empiecen por '.' de forma predeterminada
+
+Modo de uso: ls [OPCIÓN]... [ARCHIVO]...
+
+
+$ pwd; ls copia
+/home/alumno/laboratorio-a1
+prueba-v2.txt
+
+$ echo y | rm -i copia/prueba-v2.txt
+rm: remove regular file 'copia/prueba-v2.txt'? 
+$ ls -la copia
+total 8
+drwxrwxr-x 2 alumno alumno 4096 Dec 15 12:54 .
+drwxrwxr-x 4 alumno alumno 4096 Dec 15 12:54 ..
+
+$ ls -ld /home /etc /var /tmp /boot /dev /proc /sys
+drwxr-xr-x   4 root root  4096 Dec 15  2026 /boot
+drwxr-xr-x  19 root root  4160 Dec 15 12:50 /dev
+drwxr-xr-x 143 root root 12288 Dec 15 12:54 /etc
+drwxr-xr-x   3 root root  4096 Dec 15 12:41 /home
+dr-xr-xr-x 270 root root     0 Dec 15 12:49 /proc
+dr-xr-xr-x  13 root root     0 Dec 15 12:49 /sys
+drwxrwxrwt  18 root root   400 Dec 15 12:54 /tmp
+drwxr-xr-x  14 root root  4096 Dec 15 12:50 /var

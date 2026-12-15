@@ -1,0 +1,24 @@
+2026-12-15T12:54:38+01:00
+
+$ lsmod | grep -i vbox
+vboxsf                 45056  1
+vboxguest              57344  1 vboxsf
+
+$ VBoxControl --version
+/mnt/a1/fase1.sh: line 7: VBoxControl: orden no encontrada
+[codigo de salida: 127]
+
+$ dpkg -l 'virtualbox-guest*'
++-- Desired=Unknown/Install/Remove/Purge/Hold
+|+- Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+||+ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||| Name                     Version      Architecture Description
++++-========================-============-============-=================================
+un  virtualbox-guest-modules <none>       <none>       (no description available)
+
+$ findmnt -t vboxsf
+TARGET  SOURCE        FSTYPE OPTIONS
+/mnt/a1 A1-evidencias vboxsf rw,relatime
+
+$ id
+uid=1000(alumno) gid=1000(alumno) groups=1000(alumno),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),111(lpadmin),114(lxd)

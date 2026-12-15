@@ -1,0 +1,14 @@
+CONFIGURACION DE LA VM (VBoxManage showvminfo LAB-Ubuntu, seleccion)
+Fecha: 2026-12-15T12:18:35+01:00
+Disco: VDI dinamico, 61440 MB
+
+Name:                        LAB-Ubuntu
+Guest OS:                    Ubuntu (64-bit)
+Memory size:                 6144MB
+VRAM size:                   128MB
+Firmware:                    EFI
+Number of CPUs:              4
+Graphics Controller:         VMSVGA
+#0: 'SATA', Type: IntelAhci, Instance: 0, Ports: 2 (max 30), Bootable
+NIC 1:                       MAC: [oculta], Attachment: NAT, Cable connected: on, Trace: off (file: none), Type: 82540EM, Reported speed: 0 Mbps, Boot priority: 0, Promisc Policy: deny, Bandwidth group: none
+NIC 1 Settings:

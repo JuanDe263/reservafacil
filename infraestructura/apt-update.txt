@@ -1,0 +1,8 @@
+2026-12-15T12:54:10+01:00
+
+$ sudo apt-get -o DPkg::Lock::Timeout=600 update
+Hit:1 http://es.archive.ubuntu.com/ubuntu resolute InRelease
+Hit:2 http://es.archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:3 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Hit:4 http://es.archive.ubuntu.com/ubuntu resolute-backports InRelease
+Reading package lists...
