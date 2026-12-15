@@ -12,6 +12,19 @@
 - **Estado:** en observación; causa no confirmada.
 - **Impacto:** ningún dato perdido; el disco virtual estaba vacío.
 
+## INC-002 | H02 | GitHub rechaza el token al hacer push
+
+- **Fecha:** 2026-12-15
+- **Síntoma:** `git push` responde «Invalid username or token».
+- **Comprobaciones:** el token tenía el formato correcto, pero la API de GitHub devolvía 401. Se había guardado por error en un repositorio público.
+- **Hipótesis:** GitHub lo anuló automáticamente al detectarlo publicado.
+- **Acción prevista:** borrar ese token, crear otro limitado a este repositorio y no guardarlo en ningún archivo versionado.
+- **Estado:** abierta.
+
+## Decisiones
+
+- 2026-12-15: el repositorio se mantiene público. El manual lo pedía privado; el profesor autorizó el cambio, según indica el alumno.
+
 ## Ayuda externa utilizada
 
 - 2026-12-15: asistente de IA (Claude Code). Ejecutó el inventario, verificó la ISO, creó la VM, manejó el instalador hasta la pantalla de la cuenta, instaló las herramientas y Guest Additions, ejecutó mediante scripts las comprobaciones de H02 a H06 y redactó los borradores de la documentación. El alumno creó la cuenta y completó la instalación.
