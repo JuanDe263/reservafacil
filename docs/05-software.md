@@ -1,6 +1,6 @@
 # H05 - Software y mantenimiento
 
-> Estado: herramientas instaladas. **Pendiente el ciclo del paquete asignado por el profesor.**
+> Estado: terminado. El profesor autorizó usar `tree`, el ejemplo de la guía, según indica el alumno.
 
 ## Herramientas
 
@@ -27,7 +27,11 @@ APT consulta repositorios y resuelve dependencias. `dpkg` gestiona los paquetes 
 
 ## Ciclo del paquete asignado
 
-[PENDIENTE: búsqueda, consulta, instalación, uso, verificación y eliminación]
+Se usó `tree`, que no estaba instalado. Detalle: [ciclo-paquete.md](../infraestructura/ciclo-paquete.md). Capturas: [eliminación](../evidencias/H05/H05-01-eliminacion-paquete.png) y [comprobación](../evidencias/H05/H05-02-comprobacion-shell-nueva.png).
+
+Antes de instalar y de eliminar se simuló la operación con `apt-get -s` para revisar la propuesta. Se usaron `apt-get` y `apt-cache`, equivalentes a `apt` y más adecuados para scripts.
+
+**Resultado que podía confundir:** tras eliminar el paquete, `command -v tree` seguía mostrando `/usr/bin/tree`. Bash recuerda la ruta de los programas que ya ha ejecutado. En una shell nueva no aparece y el archivo no existe.
 
 ## Servicio consultado
 

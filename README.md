@@ -46,4 +46,4 @@ git --version
 
 ## Estado y limitaciones
 
-El estado de cada hito está en la [wiki](docs/index.md). Están pendientes los retos asignados por el profesor y la prueba de red en modo puente.
+El estado de cada hito está en la [wiki](docs/index.md). Está pendiente la prueba de red en modo puente, que necesita autorización.

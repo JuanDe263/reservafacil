@@ -1,0 +1,14 @@
+COMPROBACION DE LA ELIMINACION DE tree EN UNA SHELL NUEVA
+2026-12-15T14:19:59+01:00
+
+$ command -v tree
+[codigo de salida: 1]
+
+$ ls -l /usr/bin/tree
+ls: no se puede acceder a '/usr/bin/tree': No existe el archivo o directorio
+[codigo de salida: 2]
+
+$ dpkg -s tree
+dpkg-query: package 'tree' is not installed and no information is available
+Use dpkg --info (= dpkg-deb --info) to examine archive files.
+[codigo de salida: 1]

@@ -26,6 +26,8 @@
 
 - 2026-12-15: el repositorio se mantiene público. El manual lo pedía privado; el profesor autorizó el cambio, según indica el alumno.
 
+- 2026-12-15: en H03, H04 y H05 se usan los ejemplos de la guía como reto. El profesor lo confirmó, según indica el alumno.
+
 ## Ayuda externa utilizada
 
 - 2026-12-15: asistente de IA (Claude Code). Ejecutó el inventario, verificó la ISO, creó la VM, manejó el instalador hasta la pantalla de la cuenta, instaló las herramientas y Guest Additions, ejecutó mediante scripts las comprobaciones de H02 a H06 y redactó los borradores de la documentación. El alumno creó la cuenta y completó la instalación.

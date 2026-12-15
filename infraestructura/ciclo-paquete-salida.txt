@@ -1,0 +1,172 @@
+H05 - CICLO DEL PAQUETE tree
+2026-12-15T14:19:23+01:00
+
+== Estado inicial
+
+$ dpkg -s tree
+dpkg-query: package 'tree' is not installed and no information is available
+Use dpkg --info (= dpkg-deb --info) to examine archive files.
+[codigo de salida: 1]
+
+$ command -v tree
+[codigo de salida: 1]
+
+== Busqueda y consulta
+
+$ sudo apt-get update
+Hit:1 http://es.archive.ubuntu.com/ubuntu resolute InRelease
+Hit:2 http://es.archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:3 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Hit:4 http://es.archive.ubuntu.com/ubuntu resolute-backports InRelease
+Reading package lists...
+
+$ apt-cache search --names-only '^tree$'
+tree - displays an indented directory tree, in color
+
+$ apt-cache show tree | head -n 22
+Package: tree
+Priority: optional
+Section: universe/utils
+Installed-Size: 122
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 2.3.1-1
+Depends: libc6 (>= 2.38)
+Filename: pool/universe/t/tree/tree_2.3.1-1_amd64.deb
+Size: 53550
+MD5sum: 4dcdc0cbb6bf4488df374179ebf803e3
+SHA1: 33d008a4e59ed8b0220a418bc3d5099a8c8db719
+SHA256: 4a82d48d504c33f01daaf6bc76aa8cb44190fb3104348d68a8b2f7e76c89e1fd
+SHA512: 724c976e44c2293093cb2b0baf70082b34fe7db0f03d1e97f55c5bd84d271db17e5a6e7a15e94abb8adc964fb04fbb96a3f34a39c627c6043022d931adb45855
+Homepage: http://oldmanprogrammer.net/source.php?dir=projects/tree
+Description-en: displays an indented directory tree, in color
+ Tree is a recursive directory listing command that produces a depth indented
+ listing of files, which is colorized ala dircolors if the LS_COLORS environment
+ variable is set and output is to tty.
+Description-md5: 9b53b68087a50d4cd859ac0117aecc08
+Original-Maintainer: Florian Ernst <florian@debian.org>
+Origin: Ubuntu
+
+== Instalacion
+
+$ apt-get -s install tree
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following packages were automatically installed and are no longer required:
+  linux-headers-7.0.0-30 linux-headers-7.0.0-30-generic
+  linux-image-unsigned-7.0.0-30-generic
+  linux-main-modules-zfs-7.0.0-30-generic linux-modules-7.0.0-30-generic
+  linux-tools-7.0.0-30 linux-tools-7.0.0-30-generic
+Use 'apt autoremove' to remove them.
+The following NEW packages will be installed:
+  tree
+0 upgraded, 1 newly installed, 0 to remove and 141 not upgraded.
+Inst tree (2.3.1-1 Ubuntu:26.04/resolute [amd64])
+Conf tree (2.3.1-1 Ubuntu:26.04/resolute [amd64])
+
+$ sudo apt-get install -y tree
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following packages were automatically installed and are no longer required:
+  linux-headers-7.0.0-30 linux-headers-7.0.0-30-generic
+  linux-image-unsigned-7.0.0-30-generic
+  linux-main-modules-zfs-7.0.0-30-generic linux-modules-7.0.0-30-generic
+  linux-tools-7.0.0-30 linux-tools-7.0.0-30-generic
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  tree
+0 upgraded, 1 newly installed, 0 to remove and 141 not upgraded.
+Need to get 53.5 kB of archives.
+After this operation, 125 kB of additional disk space will be used.
+Get:1 http://es.archive.ubuntu.com/ubuntu resolute/universe amd64 tree amd64 2.3.1-1 [53.5 kB]
+Fetched 53.5 kB in 0s (601 kB/s)
+Selecting previously unselected package tree.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 196283 files and directories currently installed.)
+Preparing to unpack .../tree_2.3.1-1_amd64.deb ...
+Unpacking tree (2.3.1-1) ...
+Setting up tree (2.3.1-1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+
+$ dpkg -s tree | head -n 9
+Package: tree
+Status: install ok installed
+Priority: optional
+Section: utils
+Installed-Size: 122
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 2.3.1-1
+Depends: libc6 (>= 2.38)
+
+$ command -v tree
+/usr/bin/tree
+
+== Uso
+
+$ tree --version
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+
+$ tree -L 3 > infraestructura/arbol-proyecto-h05.txt
+
+$ tail -n 2 infraestructura/arbol-proyecto-h05.txt
+
+21 directories, 42 files
+
+== Eliminacion
+
+$ apt-get -s remove tree
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following packages were automatically installed and are no longer required:
+  linux-headers-7.0.0-30 linux-headers-7.0.0-30-generic
+  linux-image-unsigned-7.0.0-30-generic
+  linux-main-modules-zfs-7.0.0-30-generic linux-modules-7.0.0-30-generic
+  linux-tools-7.0.0-30 linux-tools-7.0.0-30-generic
+Use 'apt autoremove' to remove them.
+The following packages will be REMOVED:
+  tree
+0 upgraded, 0 newly installed, 1 to remove and 141 not upgraded.
+Remv tree [2.3.1-1]
+
+$ sudo apt-get remove -y tree
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following packages were automatically installed and are no longer required:
+  linux-headers-7.0.0-30 linux-headers-7.0.0-30-generic
+  linux-image-unsigned-7.0.0-30-generic
+  linux-main-modules-zfs-7.0.0-30-generic linux-modules-7.0.0-30-generic
+  linux-tools-7.0.0-30 linux-tools-7.0.0-30-generic
+Use 'sudo apt autoremove' to remove them.
+The following packages will be REMOVED:
+  tree
+0 upgraded, 0 newly installed, 1 to remove and 141 not upgraded.
+After this operation, 125 kB disk space will be freed.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 196288 files and directories currently installed.)
+Removing tree (2.3.1-1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+
+== Estado final
+
+$ dpkg -s tree
+dpkg-query: package 'tree' is not installed and no information is available
+Use dpkg --info (= dpkg-deb --info) to examine archive files.
+[codigo de salida: 1]
+
+$ command -v tree
+/usr/bin/tree

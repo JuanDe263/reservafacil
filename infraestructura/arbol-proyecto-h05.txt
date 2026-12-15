@@ -1,0 +1,65 @@
+.
+├── README.md
+├── backend
+├── contenedores
+├── docs
+│   ├── 01-planificacion.md
+│   ├── 02-instalacion.md
+│   ├── 03-terminal.md
+│   ├── 04-diagnostico.md
+│   ├── 05-software.md
+│   ├── 06-recuperacion.md
+│   └── index.md
+├── evidencias
+│   ├── H01
+│   ├── H02
+│   │   ├── H02-01-kernel-panic-instalador.png
+│   │   ├── H02-02-instalador-iniciado.png
+│   │   ├── H02-03-escritorio-ubuntu.png
+│   │   └── H02-04-comprobaciones-ejecutadas.png
+│   ├── H03
+│   ├── H04
+│   ├── H05
+│   └── H06
+│       ├── H06-01-integracion.png
+│       ├── H06-02-archivo-creado.png
+│       └── H06-03-restaurado.png
+├── frontend
+├── incidencias
+│   └── registro-incidencias.md
+├── infraestructura
+│   ├── analisis-registro.txt
+│   ├── apt-update.txt
+│   ├── arbol-proyecto-h05.txt
+│   ├── arbol-proyecto.txt
+│   ├── ciclo-paquete-salida.txt
+│   ├── configuracion-vm.txt
+│   ├── diagnostico.txt
+│   ├── entrenamiento-terminal.txt
+│   ├── estado-integracion.txt
+│   ├── ficha-empresa.md
+│   ├── hash-iso.txt
+│   ├── instalacion-guest-additions.txt
+│   ├── instalacion-herramientas.txt
+│   ├── integracion-red.txt
+│   ├── inventario-host.txt
+│   ├── red-interna.txt
+│   ├── red-nat.txt
+│   ├── registros
+│   │   └── reto.log
+│   ├── resultados_registros
+│   │   ├── advertencias.txt
+│   │   ├── error-ejemplo.txt
+│   │   ├── errores.txt
+│   │   └── resumen.txt
+│   ├── reto-archivos.txt
+│   ├── software-versiones.txt
+│   ├── solicitudes
+│   │   ├── entrada
+│   │   ├── procesadas
+│   │   └── respaldo
+│   ├── verificacion-instalacion.txt
+│   └── verificacion-restauracion.txt
+└── kubernetes
+
+21 directories, 42 files
