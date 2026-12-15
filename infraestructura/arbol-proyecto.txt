@@ -12,5 +12,10 @@
 ./frontend
 ./incidencias
 ./infraestructura
+./infraestructura/registros
 ./infraestructura/resultados_registros
+./infraestructura/solicitudes
+./infraestructura/solicitudes/entrada
+./infraestructura/solicitudes/procesadas
+./infraestructura/solicitudes/respaldo
 ./kubernetes

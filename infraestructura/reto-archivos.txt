@@ -1,0 +1,69 @@
+H03 - RETO: SOLICITUD DE CLIENTE
+2026-12-15T14:18:59+01:00
+
+$ pwd
+/home/alumno/reservafacil
+
+$ mkdir -p infraestructura/solicitudes/{entrada,respaldo,procesadas}
+
+$ cd infraestructura/solicitudes
+
+$ pwd
+/home/alumno/reservafacil/infraestructura/solicitudes
+
+$ printf 'ID: SOL-001\nCliente: Peluqueria Aurora (ficticio)\nSolicitud: anadir recordatorio de citas\nPrioridad: media\nEstado: pendiente\n' > entrada/SOL-001.txt
+
+$ cat entrada/SOL-001.txt
+ID: SOL-001
+Cliente: Peluqueria Aurora (ficticio)
+Solicitud: anadir recordatorio de citas
+Prioridad: media
+Estado: pendiente
+
+$ cp entrada/SOL-001.txt respaldo/
+
+$ mv entrada/SOL-001.txt procesadas/
+
+$ mv procesadas/SOL-001.txt procesadas/SOL-001-procesada.txt
+
+$ sed -i 's/^Estado: pendiente$/Estado: procesada/' procesadas/SOL-001-procesada.txt
+
+$ ls entrada respaldo procesadas
+entrada:
+
+procesadas:
+SOL-001-procesada.txt
+
+respaldo:
+SOL-001.txt
+
+$ ls */SOL-*.txt
+procesadas/SOL-001-procesada.txt
+respaldo/SOL-001.txt
+
+$ file procesadas/SOL-001-procesada.txt
+procesadas/SOL-001-procesada.txt: ASCII text
+
+$ diff respaldo/SOL-001.txt procesadas/SOL-001-procesada.txt
+5c5
+< Estado: pendiente
+---
+> Estado: procesada
+[codigo de salida: 1]
+
+$ touch temporal.txt
+
+$ pwd; ls temporal.txt
+/home/alumno/reservafacil/infraestructura/solicitudes
+temporal.txt
+
+$ echo y | rm -i temporal.txt
+rm: remove regular empty file 'temporal.txt'? 
+$ ls temporal.txt
+ls: no se puede acceder a 'temporal.txt': No existe el archivo o directorio
+[codigo de salida: 2]
+
+$ cd ../..
+
+$ pwd
+/home/alumno/reservafacil

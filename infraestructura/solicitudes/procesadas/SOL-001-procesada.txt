@@ -1,0 +1,5 @@
+ID: SOL-001
+Cliente: Peluqueria Aurora (ficticio)
+Solicitud: anadir recordatorio de citas
+Prioridad: media
+Estado: procesada
