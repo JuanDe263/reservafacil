@@ -1,0 +1,66 @@
+H04 - ANALISIS DEL REGISTRO
+2026-12-15T14:19:06+01:00
+
+$ mkdir -p registros resultados_registros
+
+$ printf 'INFO inicio\nERROR red\nWARN memoria\nERROR disco\nINFO fin\n' > registros/reto.log
+
+$ sha256sum registros/reto.log
+670a9b374dff84b8dabb8e45f309c5476bb7916d421516020830677788483b26  registros/reto.log
+
+$ cat registros/reto.log
+INFO inicio
+ERROR red
+WARN memoria
+ERROR disco
+INFO fin
+
+$ head -n 2 registros/reto.log
+INFO inicio
+ERROR red
+
+$ tail -n 2 registros/reto.log
+ERROR disco
+INFO fin
+
+$ find . -type f -name '*.log'
+./registros/reto.log
+
+$ grep -n '^ERROR ' registros/reto.log > resultados_registros/errores.txt
+
+$ grep -n '^WARN ' registros/reto.log > resultados_registros/advertencias.txt
+
+$ cat resultados_registros/errores.txt
+2:ERROR red
+4:ERROR disco
+
+$ cat resultados_registros/advertencias.txt
+3:WARN memoria
+
+$ wc -l < registros/reto.log
+5
+
+$ grep '^ERROR ' registros/reto.log | wc -l
+2
+
+$ cut -d ' ' -f 1 registros/reto.log | sort | uniq -c
+      2 ERROR
+      2 INFO
+      1 WARN
+
+$ ls /ruta-inexistente 2> resultados_registros/error-ejemplo.txt
+[codigo de salida: 2]
+
+$ cat resultados_registros/error-ejemplo.txt
+ls: no se puede acceder a '/ruta-inexistente': No existe el archivo o directorio
+
+$ cat resultados_registros/resumen.txt
+RESUMEN DEL REGISTRO reto.log
+2026-12-15T14:19:06+01:00
+Lineas totales: 5
+ERROR (patron '^ERROR '): 2
+WARN (patron '^WARN '): 1
+INFO (patron '^INFO '): 2
+
+$ sha256sum registros/reto.log
+670a9b374dff84b8dabb8e45f309c5476bb7916d421516020830677788483b26  registros/reto.log

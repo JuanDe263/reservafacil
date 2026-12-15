@@ -1,6 +1,6 @@
 # H04 - Diagnóstico
 
-> Estado: informe del sistema hecho. **Pendiente el registro individual asignado por el profesor.**
+> Estado: terminado. El profesor autorizó usar el registro de ejemplo de la guía, según indica el alumno.
 
 ## Estado de CPU, RAM y disco
 
@@ -23,12 +23,27 @@ Salida completa: [diagnostico.txt](../infraestructura/diagnostico.txt).
 
 ## Registro asignado y formato
 
-[PENDIENTE: registro individual]
+[reto.log](../infraestructura/registros/reto.log) contiene las cinco líneas del ejemplo de la guía. Cada línea empieza por el nivel (`INFO`, `WARN` o `ERROR`), seguido de un espacio y un mensaje. No tiene fechas.
+
+El archivo no se modificó: su SHA-256 es el mismo antes y después del análisis.
 
 ## Patrones, recuentos y resultados
 
-[PENDIENTE: comandos, totales y enlaces a `infraestructura/resultados_registros/`]
+| Orden | Para qué sirve | Resultado |
+|---|---|---|
+| `wc -l < reto.log` | Contar líneas | 5 |
+| `grep -n '^ERROR '` | Buscar errores | 2: líneas 2 (red) y 4 (disco) |
+| `grep -n '^WARN '` | Buscar avisos | 1: línea 3 (memoria) |
+| `cut`, `sort` y `uniq -c` con tuberías | Contar por nivel | 2 ERROR, 2 INFO y 1 WARN |
+| `find . -type f -name '*.log'` | Localizar registros | `./registros/reto.log` |
+| `ls /ruta-inexistente 2> archivo` | Guardar solo el error | Mensaje en `error-ejemplo.txt` |
+
+`^` obliga a que la palabra esté al principio de la línea. Así no se cuenta un mensaje que mencione «ERROR» en medio del texto.
+
+Resultados: [errores](../infraestructura/resultados_registros/errores.txt), [advertencias](../infraestructura/resultados_registros/advertencias.txt), [resumen](../infraestructura/resultados_registros/resumen.txt) y [salida completa](../infraestructura/analisis-registro.txt). Captura: [H04-01](../evidencias/H04/H04-01-filtrado.png).
+
+**Límites:** el registro indica que hubo un error de red y otro de disco, pero no la causa ni el momento. Es un registro de ejemplo: no describe fallos de esta VM.
 
 ## Incidencias y conclusión
 
-Sin incidencias en el diagnóstico. La VM tiene recursos suficientes para continuar.
+Sin incidencias. La VM tiene recursos suficientes para continuar.

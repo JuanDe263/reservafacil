@@ -1,0 +1,6 @@
+RESUMEN DEL REGISTRO reto.log
+2026-12-15T14:19:06+01:00
+Lineas totales: 5
+ERROR (patron '^ERROR '): 2
+WARN (patron '^WARN '): 1
+INFO (patron '^INFO '): 2
