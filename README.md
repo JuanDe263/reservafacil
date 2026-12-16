@@ -46,4 +46,4 @@ git --version
 
 ## Estado y limitaciones
 
-El estado de cada hito está en la [wiki](docs/index.md). Queda por revisar la planificación de H01.
+Los seis hitos de A1 están terminados; el detalle está en la [wiki](docs/index.md). La incidencia INC-001 sigue en observación. No se ha creado un clon completo ni una exportación OVA de la VM.

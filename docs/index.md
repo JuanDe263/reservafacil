@@ -2,8 +2,8 @@
 
 | Hito | Página | Estado |
 |---|---|---|
-| H01 | [Planificación](01-planificacion.md) | Borrador pendiente de revisión |
-| H02 | [Instalación](02-instalacion.md) | Sistema verificado y publicado en GitHub |
+| H01 | [Planificación](01-planificacion.md) | Terminado |
+| H02 | [Instalación](02-instalacion.md) | Terminado |
 | H03 | [Terminal y archivos](03-terminal.md) | Terminado |
 | H04 | [Diagnóstico](04-diagnostico.md) | Terminado |
 | H05 | [Software](05-software.md) | Terminado |

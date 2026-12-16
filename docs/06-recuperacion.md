@@ -18,10 +18,16 @@ En la red interna falta la IPv4 porque no hay ningún servidor DHCP. En modo pue
 
 La VM ha quedado en **NAT**, que basta para descargar software y usar GitHub sin exponerla a la red.
 
+## Copia externa verificada
+
+Antes de restaurar, la copia externa era GitHub: el commit `7d3c5c2` y la etiqueta `H02` ya estaban subidos.
+
+Después se añadió una segunda copia. El 15/12/2026 se exportó el historial con `git bundle create --all`, se comprobó con `git bundle verify` y se copió a Windows, donde el SHA-256 coincidió con el original. Un *bundle* no incluye cambios sin commit.
+
 ## Instantánea y restauración
 
 1. Se comprobó que el commit `7d3c5c2` y la etiqueta `H02` estaban en GitHub.
-2. Con la VM apagada se creó la instantánea `A1-base-antes-docker`.
+2. Con la VM apagada se creó la instantánea `A1-base-antes-docker` (15/12/2026, 13:59).
 3. Se arrancó y se creó `~/prueba-restauracion-A1.txt`.
 4. Se apagó la VM y se restauró la instantánea.
 5. Se arrancó de nuevo y se repitieron las comprobaciones.
@@ -50,3 +56,9 @@ Clonar recupera solo lo que se ha subido: no recupera la VM ni los programas ins
 | Exportación (OVA) | Llevar la VM a otro equipo | Es lenta y pesada; no incluye las instantáneas |
 
 Una instantánea no es una copia de seguridad. La copia externa del proyecto es el repositorio de GitHub, que no incluye el resto de la VM.
+
+## Incidencias y conclusión
+
+No hubo incidencias durante la restauración. La subida de H03 a H06 se retrasó un día porque GitHub rechazó el token (INC-002, resuelta en el [registro](../incidencias/registro-incidencias.md)).
+
+La VM se puede devolver a un estado conocido y el proyecto se puede recuperar sin ella. Limitación: no se ha hecho un clon completo ni una exportación OVA, así que, si se perdiera el disco del host, habría que reinstalar Ubuntu y las herramientas.

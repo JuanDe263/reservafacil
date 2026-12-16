@@ -17,6 +17,8 @@ Datos del equipo físico (host), obtenidos con PowerShell. Salida completa: [inv
 | Sistema | Windows 11 Pro |
 | Hipervisor | VirtualBox 7.2.16 |
 
+[Captura del inventario](../evidencias/H01/H01-01-inventario-host.png), repetido el 16/12/2026. El espacio libre de C: bajó a unos 450 GiB después de crear la VM; el resto de los datos es igual.
+
 ## Comparación
 
 | Criterio | Windows 11 | Ubuntu LTS | Rolling release (p. ej. Arch) |
